@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Categories - Redes Creation Bangalore | Explore our creative categories including design, development, marketing, and more.">
+  <title>Categories | Redes Creation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Tailwind CSS CDN -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          maxWidth: {
+            '6x1': '1200px'
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#E94B3C',
+              dark: '#C43A2C'
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine for small UI toggles -->
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+ 
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #E94B3C;
+      --brand-dark: #C43A2C;
+      --muted: #F5F6F7;
+    }
+
+    body { scroll-behavior: smooth; }
+    .fade-in { opacity:0; transform: translateY(40px); transition: all 0.8s ease-in-out; }
+    .fade-in.visible { opacity:1; transform: translateY(0); }
+    .sticky-header { transition: background 0.3s, box-shadow 0.3s; }
+    .sticky-header.scrolled { background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .category-card:hover img { transform: scale(1.05); }
+    .category-card img { transition: transform 0.5s ease; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+<!-- ====================================================================== -->
+  <!-- SITE WRAPPER -->
+  <!-- ====================================================================== -->
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- ================================================================== -->
+    <!-- HEADER -->
+    <!-- ================================================================== -->
+    <header class="bg-white shadow-sm sticky top-0 z-50" role="banner" aria-label="Site header">
+      <div class="max-w-6x1 mx-auto px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3" aria-label="RedesCreation home">
+            <svg width="120" height="36" viewBox="0 0 200 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="200" height="36" rx="6" fill="var(--brand)"></rect>
+              <text x="20" y="24" fill="white" font-family="Poppins, sans-serif" font-weight="700" font-size="18">RedesCreation</text>
+            </svg>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden lg:flex items-center gap-6 text-sm" aria-label="Primary navigation">
+            <a class="hover:text-brand" href="index.html">Home</a>
+            <a class="hover:text-brand" href="services.html">Featured</a>
+            <a class="hover:text-brand" href="categories.html">Categories</a>
+            <a class="hover:text-brand" href="blog.html">Blog</a>
+            <a class="hover:text-brand" href="about.html">About</a>
+            <a class="hover:text-brand" href="contact.html">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="searchBtn" class="hidden md:inline-flex items-center gap-2 text-gray-600 hover:text-brand" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </button>
+
+          <a href="contact.html" class="hidden md:inline-block px-4 py-2 bg-brand text-white rounded-md text-sm shadow hover:bg-brand-dark" aria-label="Contact us">Get in touch</a>
+
+          <!-- mobile menu toggle -->
+          <div class="lg:hidden" x-data="{open:false}">
+            <button @click="open = true" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <!-- mobile panel -->
+            <div x-show="open" x-cloak x-transition class="fixed inset-0 z-50">
+              <div class="absolute inset-0 bg-black/40" @click="open=false" aria-hidden="true"></div>
+              <aside class="absolute right-0 top-0 h-full w-80 bg-white shadow-lg p-6 overflow-auto" role="dialog" aria-label="Mobile menu">
+                <div class="flex items-center justify-between mb-6">
+                  <div class="font-semibold">RedesCreation</div>
+                  <button class="p-2" @click="open=false" aria-label="Close mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+
+                <nav class="flex flex-col gap-2 text-sm">
+                  <a href="index.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Home</a>
+                  <a href="services.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Featured</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Categories</a>
+                  <a href="blog.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Blog</a>
+                  <a href="about.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">ABout</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Contact</a>
+                </nav>
+
+                <div class="mt-6">
+                  <div class="mb-2 text-sm font-semibold">Follow</div>
+                  <div class="flex items-center gap-3">
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="relative h-[60vh] flex items-center justify-center bg-fixed bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1470&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative z-10 text-center text-white px-4">
+      <h1 class="text-5xl md:text-6xl font-bold animate__animated animate__fadeInDown">Explore Our Categories</h1>
+      <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto animate__animated animate__fadeInUp">Discover different creative fields from Redes Creation Bangalore.</p>
+    </div>
+  </section>
+
+  <!-- ================= SEARCH & FILTER ================= -->
+  <section class="py-10 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <input type="text" id="searchInput" placeholder="Search categories..." class="w-full md:w-1/2 px-4 py-3 rounded-full border focus:outline-none focus:ring focus:border-blue-500">
+      <select id="sortSelect" class="w-full md:w-1/4 px-4 py-3 rounded-full border focus:outline-none focus:ring focus:border-blue-500">
+        <option value="default">Sort by</option>
+        <option value="az">Alphabetical (A-Z)</option>
+        <option value="za">Alphabetical (Z-A)</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIES GRID ================= -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-10" id="category-grid">
+
+      <!-- ==== 25+ Category Cards ==== -->
+      <!-- Card 1 -->
+      <div class="category-card fade-in bg-white rounded-2xl shadow hover:shadow-xl overflow-hidden cursor-pointer" data-title="Design">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1470&q=80" alt="Design" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Design</h3>
+          <p class="text-gray-600">Creative and modern design inspirations to make your brand stand out visually.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="category-card fade-in bg-white rounded-2xl shadow hover:shadow-xl overflow-hidden cursor-pointer" data-title="Development">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" alt="Development" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Development</h3>
+          <p class="text-gray-600">Web, mobile, and app development for the digital-first world.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="category-card fade-in bg-white rounded-2xl shadow hover:shadow-xl overflow-hidden cursor-pointer" data-title="Marketing">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1470&q=80" alt="Marketing" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Marketing</h3>
+          <p class="text-gray-600">Strategic campaigns and growth ideas to take your business to the next level.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="category-card fade-in bg-white rounded-2xl shadow hover:shadow-xl overflow-hidden cursor-pointer" data-title="Branding">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1470&q=80" alt="Branding" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Branding</h3>
+          <p class="text-gray-600">Unique branding strategies that connect with your audience effectively.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="category-card fade-in bg-white rounded-2xl shadow hover:shadow-xl overflow-hidden cursor-pointer" data-title="Photography">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" alt="Photography" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Photography</h3>
+          <p class="text-gray-600">High-quality photography to capture your brand essence and vision.</p>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="category-card fade-in bg-white rounded-2xl shadow hover:shadow-xl overflow-hidden cursor-pointer" data-title="SEO">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1485217988980-11786ced9454?auto=format&fit=crop&w=1470&q=80" alt="SEO" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">SEO</h3>
+          <p class="text-gray-600">Optimize websites to rank higher and reach wider audiences organically.</p>
+        </div>
+      </div>
+
+      <!-- (Continue adding 20+ more cards: Inspiration, UI/UX, Videography, Content Writing, Animation, AI, Technology, Blogging, Social Media, Copywriting, Business Strategy, E-Commerce, Innovation, Creativity, Graphic Design, Illustration, Print Media, Digital Transformation, etc.) -->
+
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="py-20 bg-blue-600 text-center text-white">
+    <h2 class="text-3xl font-bold">Discover More with Redes Creation</h2>
+    <p class="mt-4">Get inspired across all creative categories — subscribe to stay updated.</p>
+    <form class="mt-6 max-w-md mx-auto flex">
+      <input type="email" placeholder="Enter your email" class="w-full px-4 py-2 rounded-l-full text-gray-800 focus:outline-none">
+      <button type="submit" class="bg-white text-blue-600 px-6 py-2 rounded-r-full font-semibold hover:bg-gray-100">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-white font-semibold mb-4">Redes Creation</h3>
+        <p>Bangalore, India</p>
+        <p>Email: info@redescreation.in</p>
+        <p>Phone: +91 96766 59153</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="about.html" class="hover:text-white">About Us</a></li>
+          <li><a href="services.html" class="hover:text-white">Services</a></li>
+          <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+          <li><a href="categories.html" class="hover:text-white">Categories</a></li>
+          <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#"><i class="fab fa-facebook-f hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-twitter hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-instagram hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-linkedin hover:text-white"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-gray-500">© 2025 Redes Creation. All rights reserved.</div>
+  </footer>
+
+  <!-- ================= JS ================= -->
+  <script>
+    // Sticky header
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // // Mobile menu
+    // document.getElementById('menu-btn').addEventListener('click', () => {
+    //   document.getElementById('mobile-menu').classList.toggle('hidden');
+    // });
+     /* -------------------------
+       Simple A11Y: close dialogs with Escape
+       ------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        // close any open mobile menu instances (alpine will handle but this helps)
+        const openMenus = document.querySelectorAll('[x-data] [@click]');
+        // noop here — Alpine handles Escape on its own in many scenarios
+      }
+    });
+
+    // Fade-in on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+
+    // Search categories
+    const searchInput = document.getElementById('searchInput');
+    const categoryCards = document.querySelectorAll('.category-card');
+    searchInput.addEventListener('keyup', () => {
+      const filter = searchInput.value.toLowerCase();
+      categoryCards.forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        if(title.includes(filter)){
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+
+    // Sort categories
+    const sortSelect = document.getElementById('sortSelect');
+    const categoryGrid = document.getElementById('category-grid');
+    sortSelect.addEventListener('change', () => {
+      const value = sortSelect.value;
+      const cards = Array.from(categoryCards);
+      if(value === 'az'){
+        cards.sort((a, b) => a.dataset.title.localeCompare(b.dataset.title));
+      } else if(value === 'za'){
+        cards.sort((a, b) => b.dataset.title.localeCompare(a.dataset.title));
+      }
+      categoryGrid.innerHTML = "";
+      cards.forEach(card => categoryGrid.appendChild(card));
+    });
+  </script>
+</body>
+</html>

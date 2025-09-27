@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RedesCreation — Personal Blog & Creative Studio (Bangalore)</title>
+  <meta name="description" content="RedesCreation — Personal blog, portfolio, and creative services from Bangalore. Workshops, case studies, and tutorials."/>
+  <meta name="keywords" content="RedesCreation, personal blog, Bangalore, portfolio, creative, workshops, design"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ <!-- Tailwind CSS CDN -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          maxWidth: {
+            '6x1': '1200px'
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#E94B3C',
+              dark: '#C43A2C'
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine for small UI toggles -->
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+ 
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* small custom styles */
+    :root {
+      --brand: #E94B3C;
+      --brand-dark: #C43A2C;
+      --muted: #F5F6F7;
+    }
+
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+    .max-w-6x1 { max-width: 1200px; }
+
+    /* organic hero shape used in preview */
+    .hero-blob {
+      clip-path: ellipse(55% 68% at 20% 30%);
+    }
+
+    /* subtle card hover */
+    .card-hover:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+
+    /* focus style */
+    :focus { outline: 3px solid rgba(233,75,60,0.14); outline-offset: 2px; }
+
+    /* tiny chevrons */
+    .chev { font-size: 1.4rem; line-height: 1; }
+
+    /* animated fade utilities (used where needed) */
+    .fade-in { animation: fadeIn .7s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* marquee effect for decorative bar */
+    .marquee {
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee > div {
+      display:flex;
+      gap:3rem;
+      white-space:nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0%); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* simple responsive tweaks not covered by Tailwind */
+    @media (max-width:768px) {
+      .hero-blob { clip-path: ellipse(70% 80% at 30% 30%); }
+    }
+
+    /* long-form typography */
+    .prose-custom { line-height:1.7; font-size:1rem; color:#334155; }
+  </style>
+</head>
+<body class="bg-white text-gray-800 leading-relaxed">
+
+  <!-- ====================================================================== -->
+  <!-- SITE WRAPPER -->
+  <!-- ====================================================================== -->
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- ================================================================== -->
+    <!-- HEADER -->
+    <!-- ================================================================== -->
+    <header class="bg-white shadow-sm sticky top-0 z-50" role="banner" aria-label="Site header">
+      <div class="max-w-6x1 mx-auto px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3" aria-label="RedesCreation home">
+            <svg width="120" height="36" viewBox="0 0 200 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="200" height="36" rx="6" fill="var(--brand)"></rect>
+              <text x="20" y="24" fill="white" font-family="Poppins, sans-serif" font-weight="700" font-size="18">RedesCreation</text>
+            </svg>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden lg:flex items-center gap-6 text-sm" aria-label="Primary navigation">
+            <a class="hover:text-brand" href="index.html">Home</a>
+            <a class="hover:text-brand" href="services.html">Featured</a>
+            <a class="hover:text-brand" href="categories.html">Categories</a>
+            <a class="hover:text-brand" href="blog.html">Blog</a>
+            <a class="hover:text-brand" href="about.html">About</a>
+            <a class="hover:text-brand" href="contact.html">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="searchBtn" class="hidden md:inline-flex items-center gap-2 text-gray-600 hover:text-brand" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </button>
+
+          <a href="contact.html" class="hidden md:inline-block px-4 py-2 bg-brand text-white rounded-md text-sm shadow hover:bg-brand-dark" aria-label="Contact us">Get in touch</a>
+
+          <!-- mobile menu toggle -->
+          <div class="lg:hidden" x-data="{open:false}">
+            <button @click="open = true" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <!-- mobile panel -->
+            <div x-show="open" x-cloak x-transition class="fixed inset-0 z-50">
+              <div class="absolute inset-0 bg-black/40" @click="open=false" aria-hidden="true"></div>
+              <aside class="absolute right-0 top-0 h-full w-80 bg-white shadow-lg p-6 overflow-auto" role="dialog" aria-label="Mobile menu">
+                <div class="flex items-center justify-between mb-6">
+                  <div class="font-semibold">RedesCreation</div>
+                  <button class="p-2" @click="open=false" aria-label="Close mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+
+                <nav class="flex flex-col gap-2 text-sm">
+                  <a href="index.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Home</a>
+                  <a href="services.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Featured</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Categories</a>
+                  <a href="blog.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Blog</a>
+                  <a href="about.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">ABout</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Contact</a>
+                </nav>
+
+                <div class="mt-6">
+                  <div class="mb-2 text-sm font-semibold">Follow</div>
+                  <div class="flex items-center gap-3">
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- HERO -->
+    <!-- ================================================================== -->
+    <main id="home" class="flex-1">
+      <section class="relative overflow-hidden pt-10 pb-16">
+        <div class="max-w-6x1 mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <!-- left: image blob -->
+          <div class="flex justify-center lg:justify-start">
+            <div class="w-96 h-96 hero-blob rounded-3xl overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1400&auto=format&fit=crop" alt="Artist painting - creative" class="object-cover w-full h-full"/>
+            </div>
+          </div>
+
+          <!-- right: headline -->
+          <div class="pt-6 lg:pt-0">
+            <div class="mb-4 inline-block px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-semibold">Personal Blog • Bangalore</div>
+            <h1 class="text-5xl md:text-6xl font-heading font-extrabold leading-tight text-gray-900 mb-6">Unleash your creativity</h1>
+            <p class="text-gray-600 max-w-xl mb-6">RedesCreation is a personal blog and creative studio based in Bangalore. We publish articles, case studies, and actionable tutorials on design, creativity, and making better work.</p>
+
+            <div class="flex gap-4 items-center">
+              <a href="#posts" class="px-6 py-3 bg-brand text-white rounded-md shadow hover:bg-brand-dark">Read the blog</a>
+              <a href="#contact" class="text-sm text-gray-600 hover:text-brand">Hire us →</a>
+            </div>
+
+            <!-- subtle CTA row -->
+            <div class="mt-8 flex items-center gap-6 text-sm">
+              <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18"/></svg>
+                <div>
+                  <div class="font-semibold">Workshops</div>
+                  <div class="text-xs text-gray-500">Monthly — design & creativity</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-4 0-7.5 2-8 7h16c-.5-5-4-7-8-7z"/></svg>
+                <div>
+                  <div class="font-semibold">Portfolio reviews</div>
+                  <div class="text-xs text-gray-500">Personalized feedback</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- decorative marquee under hero -->
+        <div class="mt-10">
+          <div class="max-w-6x1 mx-auto px-6 marquee text-sm text-gray-400 py-2">
+            <div>
+              <span>Design • Case Studies • UX • Illustrations • Workshops • Portfolio Tips • Blog • </span>
+              <span>Design • Case Studies • UX • Illustrations • Workshops • Portfolio Tips • Blog • </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- FEATURED POSTS (carousel-style, horizontally scrollable) -->
+      <!-- ================================================================== -->
+      <section id="featured" class="py-12 bg-gray-50 border-t border-b">
+        <div class="max-w-6x1 mx-auto px-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-heading font-bold">Featured articles</h2>
+            <div class="flex items-center gap-3">
+              <button id="featPrev" aria-label="Previous" class="p-2 rounded-full hover:bg-gray-100"><span class="chev">‹</span></button>
+              <button id="featNext" aria-label="Next" class="p-2 rounded-full hover:bg-gray-100"><span class="chev">›</span></button>
+            </div>
+          </div>
+
+          <div class="overflow-hidden relative">
+            <div id="featTrack" class="flex gap-6 transition-transform duration-500 will-change-transform">
+              <!-- card 1 -->
+              <article class="min-w-[320px] md:min-w-[380px] bg-cover bg-center relative rounded-xl shadow-lg card-hover" style="background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop');">
+                <a href="#" class="block p-6 h-80 flex flex-col justify-end text-white bg-gradient-to-t from-black/50 to-transparent rounded-xl">
+                  <span class="inline-block bg-brand px-3 py-1 text-xs font-semibold rounded">Art</span>
+                  <h3 class="mt-4 text-2xl font-heading font-bold leading-snug">Express your creativity through amazing tattoos</h3>
+                  <p class="mt-2 text-sm text-gray-200">2 min read</p>
+                </a>
+              </article>
+
+              <!-- card 2 -->
+              <article class="min-w-[320px] md:min-w-[380px] bg-cover bg-center relative rounded-xl shadow-lg card-hover" style="background-image:url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop');">
+                <a href="#" class="block p-6 h-80 flex flex-col justify-end text-white bg-gradient-to-t from-black/50 to-transparent rounded-xl">
+                  <span class="inline-block bg-brand px-3 py-1 text-xs font-semibold rounded">Travel</span>
+                  <h3 class="mt-4 text-2xl font-heading font-bold leading-snug">Turn your commute into a learning experience</h3>
+                  <p class="mt-2 text-sm text-gray-200">3 min read</p>
+                </a>
+              </article>
+
+              <!-- card 3 -->
+              <article class="min-w-[320px] md:min-w-[380px] bg-cover bg-center relative rounded-xl shadow-lg card-hover" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop');">
+                <a href="#" class="block p-6 h-80 flex flex-col justify-end text-white bg-gradient-to-t from-black/50 to-transparent rounded-xl">
+                  <span class="inline-block bg-brand px-3 py-1 text-xs font-semibold rounded">Fashion</span>
+                  <h3 class="mt-4 text-2xl font-heading font-bold leading-snug">Are you picking the right clothes when going out?</h3>
+                  <p class="mt-2 text-sm text-gray-200">2 min read</p>
+                </a>
+              </article>
+
+              <!-- card 4 (duplicate style to lengthen UI) -->
+              <article class="min-w-[320px] md:min-w-[380px] bg-cover bg-center relative rounded-xl shadow-lg card-hover" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop');">
+                <a href="#" class="block p-6 h-80 flex flex-col justify-end text-white bg-gradient-to-t from-black/50 to-transparent rounded-xl">
+                  <span class="inline-block bg-brand px-3 py-1 text-xs font-semibold rounded">Design</span>
+                  <h3 class="mt-4 text-2xl font-heading font-bold leading-snug">How to structure your portfolio in 2025</h3>
+                  <p class="mt-2 text-sm text-gray-200">7 min read</p>
+                </a>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SERVICES (icon grid) -->
+      <!-- ================================================================== -->
+      <section id="services" class="py-14">
+        <div class="max-w-6x1 mx-auto px-6">
+          <h2 class="text-2xl font-heading font-bold mb-6">Services & Offerings</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-white rounded-lg border card-hover">
+              <div class="w-12 h-12 bg-brand/10 rounded flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3z"/></svg>
+              </div>
+              <h3 class="font-semibold">Creative Consulting</h3>
+              <p class="mt-2 text-sm text-gray-600">Strategy & direction for creatives and small studios.</p>
+              <a href="#contact" class="mt-3 inline-block text-sm text-brand">Book a consult →</a>
+            </div>
+
+            <div class="p-6 bg-white rounded-lg border card-hover">
+              <div class="w-12 h-12 bg-brand/10 rounded flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3z"/></svg>
+              </div>
+              <h3 class="font-semibold">Workshops</h3>
+              <p class="mt-2 text-sm text-gray-600">Monthly hands-on workshops on UX, design and creativity.</p>
+              <a href="#contact" class="mt-3 inline-block text-sm text-brand">Schedule →</a>
+            </div>
+
+            <div class="p-6 bg-white rounded-lg border card-hover">
+              <div class="w-12 h-12 bg-brand/10 rounded flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3z"/></svg>
+              </div>
+              <h3 class="font-semibold">Portfolio Reviews</h3>
+              <p class="mt-2 text-sm text-gray-600">One-to-one feedback to help you land work.</p>
+              <a href="#contact" class="mt-3 inline-block text-sm text-brand">Book review →</a>
+            </div>
+
+            <div class="p-6 bg-white rounded-lg border card-hover">
+              <div class="w-12 h-12 bg-brand/10 rounded flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3z"/></svg>
+              </div>
+              <h3 class="font-semibold">Design for Hire</h3>
+              <p class="mt-2 text-sm text-gray-600">Short-term freelance collaborations for startups.</p>
+              <a href="#contact" class="mt-3 inline-block text-sm text-brand">Start a project →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PORTFOLIO WITH FILTERS -->
+      <!-- ================================================================== -->
+      <section id="portfolio" class="py-14 bg-gray-50">
+        <div class="max-w-6x1 mx-auto px-6">
+          <h2 class="text-2xl font-heading font-bold mb-4">Portfolio</h2>
+
+          <div class="flex items-center gap-3 mb-6">
+            <button class="filter-btn px-3 py-1 rounded text-sm bg-brand text-white" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn px-3 py-1 rounded text-sm bg-gray-100" data-filter="web">Web</button>
+            <button class="filter-btn px-3 py-1 rounded text-sm bg-gray-100" data-filter="branding">Branding</button>
+            <button class="filter-btn px-3 py-1 rounded text-sm bg-gray-100" data-filter="illustration">Illustration</button>
+          </div>
+
+          <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- portfolio item -->
+            <article class="portfolio-item rounded overflow-hidden shadow-sm bg-white card-hover" data-category="web">
+              <a href="#" class="block group" aria-label="Project - Landing page">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Landing page screenshot" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="p-4">
+                  <h3 class="font-semibold">Landing page for Acme</h3>
+                  <p class="text-sm text-gray-500 mt-1">Web • 2024</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="portfolio-item rounded overflow-hidden shadow-sm bg-white card-hover" data-category="branding">
+              <a href="#" class="block group" aria-label="Project - Brand identity">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Brand identity" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="p-4">
+                  <h3 class="font-semibold">Brand identity for local cafe</h3>
+                  <p class="text-sm text-gray-500 mt-1">Branding • 2023</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="portfolio-item rounded overflow-hidden shadow-sm bg-white card-hover" data-category="illustration">
+              <a href="#" class="block group" aria-label="Project - Illustration">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Illustration sample" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="p-4">
+                  <h3 class="font-semibold">Illustration series for magazine</h3>
+                  <p class="text-sm text-gray-500 mt-1">Illustration • 2022</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- repeat items to create richer layout -->
+            <article class="portfolio-item rounded overflow-hidden shadow-sm bg-white card-hover" data-category="web">
+              <a href="#" class="block group" aria-label="Project - Dashboard">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Dashboard demo" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="p-4">
+                  <h3 class="font-semibold">Analytics dashboard design</h3>
+                  <p class="text-sm text-gray-500 mt-1">UI/UX • 2024</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="portfolio-item rounded overflow-hidden shadow-sm bg-white card-hover" data-category="branding">
+              <a href="#" class="block group" aria-label="Project - Packaging">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Packaging concept" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="p-4">
+                  <h3 class="font-semibold">Packaging concept</h3>
+                  <p class="text-sm text-gray-500 mt-1">Branding • 2022</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="portfolio-item rounded overflow-hidden shadow-sm bg-white card-hover" data-category="illustration">
+              <a href="#" class="block group" aria-label="Project - Poster">
+                <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop" alt="Poster illustration" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="p-4">
+                  <h3 class="font-semibold">Festival poster set</h3>
+                  <p class="text-sm text-gray-500 mt-1">Illustration • 2023</p>
+                </div>
+              </a>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TESTIMONIALS (carousel-like but simpler slider) -->
+      <!-- ================================================================== -->
+      <section id="testimonials" class="py-14">
+        <div class="max-w-6x1 mx-auto px-6">
+          <h2 class="text-2xl font-heading font-bold mb-6">Testimonials</h2>
+
+          <div class="relative">
+            <button id="testPrev" aria-label="Previous testimonial" class="absolute left-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white shadow-md z-10 hidden sm:inline-flex">‹</button>
+            <button id="testNext" aria-label="Next testimonial" class="absolute right-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white shadow-md z-10 hidden sm:inline-flex">›</button>
+
+            <div class="overflow-hidden">
+              <div id="testTrack" class="flex gap-6 transition-transform duration-500 will-change-transform">
+                <blockquote class="min-w-[280px] md:min-w-[420px] p-6 rounded-lg bg-white shadow card-hover">
+                  <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" alt="Rohan" class="w-12 h-12 rounded-full object-cover"/>
+                    <div>
+                      <div class="font-semibold">Rohan K.</div>
+                      <div class="text-sm text-gray-500">Product Manager</div>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-gray-600">"RedesCreation helped our team launch a fresh landing page — conversions improved significantly."</p>
+                </blockquote>
+
+                <blockquote class="min-w-[280px] md:min-w-[420px] p-6 rounded-lg bg-white shadow card-hover">
+                  <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" alt="Meera" class="w-12 h-12 rounded-full object-cover"/>
+                    <div>
+                      <div class="font-semibold">Meera S.</div>
+                      <div class="text-sm text-gray-500">Founder</div>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-gray-600">"The portfolio review was honest, practical and helped me land freelance work quickly."</p>
+                </blockquote>
+
+                <blockquote class="min-w-[280px] md:min-w-[420px] p-6 rounded-lg bg-white shadow card-hover">
+                  <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Ashwin" class="w-12 h-12 rounded-full object-cover"/>
+                    <div>
+                      <div class="font-semibold">Ashwin P.</div>
+                      <div class="text-sm text-gray-500">Designer</div>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-gray-600">"Workshops were practical and fun — great for team skill-building."</p>
+                </blockquote>
+
+                <!-- extra testimonial to make the slider feel more real -->
+                <blockquote class="min-w-[280px] md:min-w-[420px] p-6 rounded-lg bg-white shadow card-hover">
+                  <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1545168822-3d9b1e6e4a79?q=80&w=200&auto=format&fit=crop" alt="Sneha" class="w-12 h-12 rounded-full object-cover"/>
+                    <div>
+                      <div class="font-semibold">Sneha M.</div>
+                      <div class="text-sm text-gray-500">Product Designer</div>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-gray-600">"Clear critique and actionable advice — my portfolio improved immediately."</p>
+                </blockquote>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PRICING / PACKAGES -->
+      <!-- ================================================================== -->
+      <section id="pricing" class="py-14 bg-gray-50">
+        <div class="max-w-6x1 mx-auto px-6">
+          <h2 class="text-2xl font-heading font-bold mb-6">Packages</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-white border rounded-lg card-hover">
+              <div class="text-sm font-semibold uppercase text-gray-500">Starter</div>
+              <div class="mt-3 text-3xl font-bold">₹5,000</div>
+              <div class="mt-3 text-sm text-gray-600">One-time portfolio consult</div>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                <li>• 60-minute review</li>
+                <li>• Actionable notes</li>
+                <li>• Follow-up email</li>
+              </ul>
+              <a href="#contact" class="mt-6 inline-block px-4 py-2 bg-gray-100 rounded text-sm">Sign up</a>
+            </div>
+
+            <div class="p-6 bg-white border rounded-lg transform scale-102 shadow-lg card-hover">
+              <div class="text-xs font-semibold uppercase text-brand">Most popular</div>
+              <div class="mt-3 text-3xl font-bold">₹15,000</div>
+              <div class="mt-3 text-sm text-gray-600">Brand & website starter pack</div>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                <li>• Branding workshop</li>
+                <li>• Basic site template</li>
+                <li>• 2 revisions</li>
+              </ul>
+              <a href="#contact" class="mt-6 inline-block px-4 py-2 bg-brand text-white rounded">Purchase</a>
+            </div>
+
+            <div class="p-6 bg-white border rounded-lg card-hover">
+              <div class="text-xs font-semibold uppercase text-gray-500">Agency</div>
+              <div class="mt-3 text-3xl font-bold">₹45,000</div>
+              <div class="mt-3 text-sm text-gray-600">Full production & handoff</div>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                <li>• Dedicated designer</li>
+                <li>• Production-ready assets</li>
+                <li>• Handoff & support</li>
+              </ul>
+              <a href="#contact" class="mt-6 inline-block px-4 py-2 bg-gray-100 rounded text-sm">Contact sales</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- BLOG / NEWS GRID -->
+      <!-- ================================================================== -->
+      <section id="posts" class="py-14">
+        <div class="max-w-6x1 mx-auto px-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-heading font-bold">From the blog</h2>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand">View all posts</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- blog card -->
+            <article class="bg-white rounded-lg overflow-hidden shadow card-hover">
+              <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop" alt="Portfolio structure" class="w-full h-44 object-cover"/>
+              <div class="p-4">
+                <a href="#" class="text-lg font-semibold hover:text-brand">How to structure your portfolio in 2025</a>
+                <p class="text-sm text-gray-500 mt-2">7 min read • Design</p>
+                <p class="mt-3 text-sm text-gray-600">A practical guide to assemble your portfolio and present projects for maximum impact.</p>
+                <div class="mt-4 flex items-center gap-3">
+                  <a class="text-sm text-brand" href="#">Read more →</a>
+                  <div class="ml-auto text-sm text-gray-400">Mar 16, 2025</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-white rounded-lg overflow-hidden shadow card-hover">
+              <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1200&auto=format&fit=crop" alt="Meetings tips" class="w-full h-44 object-cover"/>
+              <div class="p-4">
+                <a href="#" class="text-lg font-semibold hover:text-brand">5 quick tips to improve meetings</a>
+                <p class="text-sm text-gray-500 mt-2">3 min read • Productivity</p>
+                <p class="mt-3 text-sm text-gray-600">Small rituals to keep meetings on track and actually produce outcomes.</p>
+                <div class="mt-4 flex items-center gap-3">
+                  <a class="text-sm text-brand" href="#">Read more →</a>
+                  <div class="ml-auto text-sm text-gray-400">Feb 24, 2025</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-white rounded-lg overflow-hidden shadow card-hover">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Portfolio critique" class="w-full h-44 object-cover"/>
+              <div class="p-4">
+                <a href="#" class="text-lg font-semibold hover:text-brand">How to run a portfolio critique</a>
+                <p class="text-sm text-gray-500 mt-2">4 min read • Careers</p>
+                <p class="mt-3 text-sm text-gray-600">A short guide for facilitators to run an inclusive and useful critique session.</p>
+                <div class="mt-4 flex items-center gap-3">
+                  <a class="text-sm text-brand" href="#">Read more →</a>
+                  <div class="ml-auto text-sm text-gray-400">Jan 11, 2025</div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- pagination -->
+          <div class="mt-8 flex items-center justify-center gap-3">
+            <a href="#" class="px-3 py-2 rounded border text-sm">← Newer</a>
+            <a href="#" class="px-3 py-2 rounded border text-sm">Older →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- FAQ (accordion) -->
+      <!-- ================================================================== -->
+      <section id="faq" class="py-14 bg-gray-50">
+        <div class="max-w-6x1 mx-auto px-6">
+          <h2 class="text-2xl font-heading font-bold mb-6">FAQ</h2>
+
+          <div class="space-y-4">
+            <details class="bg-white rounded shadow p-4" open>
+              <summary class="font-semibold cursor-pointer">What kind of work do you accept?</summary>
+              <div class="mt-3 text-sm text-gray-600">We accept small to medium freelance projects focusing on web, branding, and product design for startups and studios.</div>
+            </details>
+
+            <details class="bg-white rounded shadow p-4">
+              <summary class="font-semibold cursor-pointer">Do you offer workshops?</summary>
+              <div class="mt-3 text-sm text-gray-600">Yes — workshops are available for teams and organisations. Get in touch with details about your needs and team size.</div>
+            </details>
+
+            <details class="bg-white rounded shadow p-4">
+              <summary class="font-semibold cursor-pointer">What's your pricing like?</summary>
+              <div class="mt-3 text-sm text-gray-600">Packages vary — see our Packages section above. For custom quotes, use the contact form below.</div>
+            </details>
+
+            <details class="bg-white rounded shadow p-4">
+              <summary class="font-semibold cursor-pointer">Can I contribute a guest post?</summary>
+              <div class="mt-3 text-sm text-gray-600">Yes. We welcome guest posts that align with our editorial focus. Contact us with your pitch.</div>
+            </details>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- CONTACT -->
+      <!-- ================================================================== -->
+      <section id="contact" class="py-14">
+        <div class="max-w-6x1 mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <h2 class="text-2xl font-heading font-bold mb-3">Get in touch</h2>
+            <p class="text-gray-600 mb-4">Have a project, question, or want to book a workshop? Send a note — we typically reply within 2 business days.</p>
+
+            <form id="contactForm" class="bg-white rounded-lg p-6 shadow" action="#" method="post" role="form" aria-label="Contact form">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <label class="block">
+                  <span class="text-sm text-gray-700">Name</span>
+                  <input class="mt-1 block w-full rounded border-gray-200 p-2" type="text" name="name" required aria-required="true" />
+                </label>
+
+                <label class="block">
+                  <span class="text-sm text-gray-700">Phone</span>
+                  <input class="mt-1 block w-full rounded border-gray-200 p-2" type="tel" name="phone" value="+91 96766 59153" />
+                </label>
+              </div>
+
+              <label class="block mt-3">
+                <span class="text-sm text-gray-700">Email</span>
+                <input class="mt-1 block w-full rounded border-gray-200 p-2" type="email" name="email" required aria-required="true" value="info@redescreation.in" />
+              </label>
+
+              <label class="block mt-3">
+                <span class="text-sm text-gray-700">Message</span>
+                <textarea class="mt-1 block w-full rounded border-gray-200 p-2" name="message" rows="6" required aria-required="true" placeholder="Tell us about your project or question"></textarea>
+              </label>
+
+              <div class="mt-4 flex items-center gap-4">
+                <button type="submit" class="px-4 py-2 bg-brand text-white rounded">Send message</button>
+                <a href="mailto:info@redescreation.in" class="text-sm text-gray-500">Or email us at info@redescreation.in</a>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-3">Visit / Contact</h3>
+            <p class="text-gray-600 mb-3">RedesCreation — Bangalore</p>
+            <p class="text-gray-600 mb-6">Phone: <a href="tel:+919676659153" class="text-brand">+91 96766 59153</a><br/>Email: <a href="mailto:info@redescreation.in" class="text-brand">info@redescreation.in</a></p>
+
+            <div class="rounded overflow-hidden border shadow-sm">
+              <iframe title="RedesCreation location map" width="100%" height="320" src="https://www.google.com/maps?q=bangalore&output=embed" style="border:0;" loading="lazy"></iframe>
+            </div>
+
+            <p class="mt-3 text-xs text-gray-500">Domain: <a href="https://www.redescreation.in" target="_blank" rel="noopener" class="text-brand">www.redescreation.in</a></p>
+
+            <!-- small contact card -->
+            <div class="mt-6 p-4 border rounded-lg bg-white shadow-sm">
+              <div class="font-semibold">Office hours</div>
+              <div class="text-sm text-gray-500">Mon — Fri • 10:00 — 18:00 IST</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-white font-semibold mb-4">Redes Creation</h3>
+        <p>Bangalore, India</p>
+        <p>Email: info@redescreation.in</p>
+        <p>Phone: +91 96766 59153</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="about.html" class="hover:text-white">About Us</a></li>
+          <li><a href="services.html" class="hover:text-white">Services</a></li>
+          <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+          <li><a href="categories.html" class="hover:text-white">Categories</a></li>
+          <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#"><i class="fab fa-facebook-f hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-twitter hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-instagram hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-linkedin hover:text-white"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-gray-500">© 2025 Redes Creation. All rights reserved.</div>
+  </footer>
+
+
+    <!-- back-to-top button -->
+    <button id="backTop" class="fixed right-6 bottom-6 bg-gray-700 text-white w-12 h-12 rounded-md shadow-lg hidden" aria-label="Back to top">
+      ↑
+    </button>
+
+  </div> <!-- end app -->
+
+  <!-- ====================================================================== -->
+  <!-- SCRIPTS: interactions and animations -->
+  <!-- ====================================================================== -->
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* -------------------------
+       Featured carousel controls
+       ------------------------- */
+    (function() {
+      const track = document.getElementById('featTrack');
+      const prev = document.getElementById('featPrev');
+      const next = document.getElementById('featNext');
+      if (!track || !prev || !next) return;
+      let index = 0;
+
+      function update() {
+        const cards = track.children;
+        if (!cards.length) return;
+        const gap = 24;
+        const cardWidth = cards[0].getBoundingClientRect().width + gap;
+        // clamp index
+        index = Math.max(0, Math.min(index, cards.length - 1));
+        track.style.transform = `translateX(${-index * cardWidth}px)`;
+      }
+
+      prev.addEventListener('click', () => { index -= 1; update(); });
+      next.addEventListener('click', () => { index += 1; update(); });
+      window.addEventListener('resize', update);
+      // initial align
+      setTimeout(update, 120);
+    })();
+
+    /* -------------------------
+       Testimonials slider
+       ------------------------- */
+    (function() {
+      const track = document.getElementById('testTrack');
+      const prev = document.getElementById('testPrev');
+      const next = document.getElementById('testNext');
+      if (!track) return;
+      let i = 0;
+
+      function move(n) {
+        const slides = track.children;
+        if (!slides.length) return;
+        const gap = 24;
+        const w = slides[0].getBoundingClientRect().width + gap;
+        i = (n + slides.length) % slides.length;
+        track.style.transform = `translateX(${-i * w}px)`;
+      }
+
+      if (prev && next) {
+        prev.addEventListener('click', () => move(i - 1));
+        next.addEventListener('click', () => move(i + 1));
+      }
+
+      // auto-advance
+      setInterval(() => move(i + 1), 4500);
+
+      // initial
+      setTimeout(() => move(0), 200);
+      window.addEventListener('resize', () => move(i));
+    })();
+
+    /* -------------------------
+       Portfolio filter buttons
+       ------------------------- */
+    (function() {
+      const btns = document.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll('.portfolio-item');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => {
+            b.classList.remove('bg-brand','text-white');
+            b.classList.add('bg-gray-100');
+            b.setAttribute('aria-pressed','false');
+          });
+          btn.classList.add('bg-brand','text-white');
+          btn.classList.remove('bg-gray-100');
+          btn.setAttribute('aria-pressed','true');
+
+          const filter = btn.dataset.filter;
+          items.forEach(item => {
+            if (filter === 'all' || item.dataset.category === filter) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+    })();
+
+    /* -------------------------
+       Contact form demo handler
+       ------------------------- */
+    (function() {
+      const f = document.getElementById('contactForm');
+      if (!f) return;
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // basic validation
+        const name = f.querySelector('[name=name]').value.trim();
+        const email = f.querySelector('[name=email]').value.trim();
+        const message = f.querySelector('[name=message]').value.trim();
+        if (!name || !email || !message) {
+          alert('Please fill required fields.');
+          return;
+        }
+        // demo behaviour: show a friendly message and reset
+        alert('Thanks, ' + (name || 'there') + '! Your message was received (demo).');
+        f.reset();
+      });
+    })();
+
+    /* -------------------------
+       Back to top button
+       ------------------------- */
+    (function() {
+      const btn = document.getElementById('backTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) btn.classList.remove('hidden');
+        else btn.classList.add('hidden');
+      });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+
+    /* -------------------------
+       Simple A11Y: close dialogs with Escape
+       ------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        // close any open mobile menu instances (alpine will handle but this helps)
+        const openMenus = document.querySelectorAll('[x-data] [@click]');
+        // noop here — Alpine handles Escape on its own in many scenarios
+      }
+    });
+ 
+    // ensure images have alt attributes (they do in template) — this is just a runtime sanity check for dev
+    (function ensureAlts() {
+      document.querySelectorAll('img').forEach(img => {
+        if (!img.getAttribute('alt')) img.setAttribute('alt','image');
+      });
+    })();
+  </script>
+
+  <!-- END -->
+</body>
+</html>

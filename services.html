@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Redes Creation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Tailwind CSS CDN -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          maxWidth: {
+            '6x1': '1200px'
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#E94B3C',
+              dark: '#C43A2C'
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine for small UI toggles -->
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+ 
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #E94B3C;
+      --brand-dark: #C43A2C;
+      --muted: #F5F6F7;
+    }
+
+    /* ================== CUSTOM ANIMATIONS ================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 1s ease-out forwards; }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .floating { animation: float 4s ease-in-out infinite; }
+
+    .faq-answer { display: none; }
+    .faq-item.active .faq-answer { display: block; }
+
+    .parallax {
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .carousel { position: relative; overflow: hidden; }
+    .carousel-track { display: flex; transition: transform 0.5s ease-in-out; }
+    .carousel-item { min-width: 100%; flex: 1 0 100%; }
+    .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: white; border-radius: 50%; padding: 8px; cursor: pointer; }
+    .carousel-btn.left { left: 10px; }
+    .carousel-btn.right { right: 10px; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- ====================================================================== -->
+  <!-- SITE WRAPPER -->
+  <!-- ====================================================================== -->
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- ================================================================== -->
+    <!-- HEADER -->
+    <!-- ================================================================== -->
+    <header class="bg-white shadow-sm sticky top-0 z-50" role="banner" aria-label="Site header">
+      <div class="max-w-6x1 mx-auto px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3" aria-label="RedesCreation home">
+            <svg width="120" height="36" viewBox="0 0 200 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="200" height="36" rx="6" fill="var(--brand)"></rect>
+              <text x="20" y="24" fill="white" font-family="Poppins, sans-serif" font-weight="700" font-size="18">RedesCreation</text>
+            </svg>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden lg:flex items-center gap-6 text-sm" aria-label="Primary navigation">
+            <a class="hover:text-brand" href="index.html">Home</a>
+            <a class="hover:text-brand" href="services.html">Featured</a>
+            <a class="hover:text-brand" href="categories.html">Categories</a>
+            <a class="hover:text-brand" href="blog.html">Blog</a>
+            <a class="hover:text-brand" href="about.html">About</a>
+            <a class="hover:text-brand" href="contact.html">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="searchBtn" class="hidden md:inline-flex items-center gap-2 text-gray-600 hover:text-brand" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </button>
+
+          <a href="contact.html" class="hidden md:inline-block px-4 py-2 bg-brand text-white rounded-md text-sm shadow hover:bg-brand-dark" aria-label="Contact us">Get in touch</a>
+
+          <!-- mobile menu toggle -->
+          <div class="lg:hidden" x-data="{open:false}">
+            <button @click="open = true" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <!-- mobile panel -->
+            <div x-show="open" x-cloak x-transition class="fixed inset-0 z-50">
+              <div class="absolute inset-0 bg-black/40" @click="open=false" aria-hidden="true"></div>
+              <aside class="absolute right-0 top-0 h-full w-80 bg-white shadow-lg p-6 overflow-auto" role="dialog" aria-label="Mobile menu">
+                <div class="flex items-center justify-between mb-6">
+                  <div class="font-semibold">RedesCreation</div>
+                  <button class="p-2" @click="open=false" aria-label="Close mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+
+                <nav class="flex flex-col gap-2 text-sm">
+                  <a href="index.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Home</a>
+                  <a href="services.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Featured</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Categories</a>
+                  <a href="blog.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Blog</a>
+                  <a href="about.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">ABout</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Contact</a>
+                </nav>
+
+                <div class="mt-6">
+                  <div class="mb-2 text-sm font-semibold">Follow</div>
+                  <div class="flex items-center gap-3">
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="pt-24 pb-32 parallax text-white text-center" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1470&q=80');">
+    <div class="max-w-3xl mx-auto px-4">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 animate__animated animate__fadeInDown">Our Services</h1>
+      <p class="text-lg md:text-xl animate__animated animate__fadeInUp">Empowering businesses in Bangalore and beyond with creative & tech-driven solutions.</p>
+      <a href="#services" class="mt-6 inline-block bg-white text-blue-600 px-6 py-3 rounded font-semibold hover:bg-gray-200 transition">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES GRID ================= -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-20">
+    <h2 class="text-3xl font-bold text-center mb-16">What We Offer</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <!-- 12 Service Cards -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Web Design">
+        <h3 class="font-bold text-xl mb-2">Web Design</h3>
+        <p class="text-gray-600 mb-2">Crafting responsive, modern designs that captivate users.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Web Development">
+        <h3 class="font-bold text-xl mb-2">Web Development</h3>
+        <p class="text-gray-600 mb-2">Robust, scalable websites and applications built to last.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Branding">
+        <h3 class="font-bold text-xl mb-2">Branding</h3>
+        <p class="text-gray-600 mb-2">Building memorable brand identities that resonate with your audience.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="SEO">
+        <h3 class="font-bold text-xl mb-2">SEO Optimization</h3>
+        <p class="text-gray-600 mb-2">Boosting your visibility on search engines and driving traffic.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Marketing">
+        <h3 class="font-bold text-xl mb-2">Digital Marketing</h3>
+        <p class="text-gray-600 mb-2">Creative campaigns to maximize your reach and engagement.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="App Development">
+        <h3 class="font-bold text-xl mb-2">App Development</h3>
+        <p class="text-gray-600 mb-2">Custom mobile apps designed for performance and usability.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Consulting">
+        <h3 class="font-bold text-xl mb-2">IT Consulting</h3>
+        <p class="text-gray-600 mb-2">Expert guidance to align your IT with business goals.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Cloud Services">
+        <h3 class="font-bold text-xl mb-2">Cloud Solutions</h3>
+        <p class="text-gray-600 mb-2">Secure, scalable cloud infrastructure for your business.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Photography">
+        <h3 class="font-bold text-xl mb-2">Photography</h3>
+        <p class="text-gray-600 mb-2">Professional imagery to enhance your brand storytelling.</p>
+      </div>
+      <div class="bhttps://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Videography">
+        <h3 class="font-bold text-xl mb-2">Videography</h3>
+        <p class="text-gray-600 mb-2">Engaging videos that inspire and connect with audiences.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="UX Design">
+        <h3 class="font-bold text-xl mb-2">UX Design</h3>
+        <p class="text-gray-600 mb-2">Designing intuitive, user-friendly experiences for digital products.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-2 transition fade-up">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80" class="rounded-lg mb-4" alt="Graphic Design">
+        <h3 class="font-bold text-xl mb-2">Graphic Design</h3>
+        <p class="text-gray-600 mb-2">Creative visuals to communicate your message effectively.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS TIMELINE ================= -->
+  <section class="bg-gray-100 py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-16">Our Process</h2>
+      <div class="relative border-l border-blue-500 ml-6">
+        <!-- Step 1–5 -->
+        <div class="mb-10 ml-6 fade-up">
+          <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-1.5 top-2"></div>
+          <h3 class="font-bold text-xl mb-1">1. Discovery</h3>
+          <p class="text-gray-600">Understanding your business, goals, and audience.</p>
+        </div>
+        <div class="mb-10 ml-6 fade-up">
+          <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-1.5 top-2"></div>
+          <h3 class="font-bold text-xl mb-1">2. Planning</h3>
+          <p class="text-gray-600">Strategizing with wireframes, roadmaps, and research.</p>
+        </div>
+        <div class="mb-10 ml-6 fade-up">
+          <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-1.5 top-2"></div>
+          <h3 class="font-bold text-xl mb-1">3. Design</h3>
+          <p class="text-gray-600">Crafting visuals and interactions aligned to your brand.</p>
+        </div>
+        <div class="mb-10 ml-6 fade-up">
+          <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-1.5 top-2"></div>
+          <h3 class="font-bold text-xl mb-1">4. Development</h3>
+          <p class="text-gray-600">Turning ideas into fully functional products.</p>
+        </div>
+        <div class="mb-10 ml-6 fade-up">
+          <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-1.5 top-2"></div>
+          <h3 class="font-bold text-xl mb-1">5. Launch & Support</h3>
+          <p class="text-gray-600">Deploying solutions and providing ongoing support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COUNTERS + PROGRESS BARS ================= -->
+  <section class="py-20 max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-16">Our Achievements</h2>
+    <div class="grid md:grid-cols-4 gap-10 text-center">
+      <div>
+        <p class="text-5xl font-bold text-blue-600 counter" data-target="250">0</p>
+        <p class="mt-2">Projects Completed</p>
+      </div>
+      <div>
+        <p class="text-5xl font-bold text-blue-600 counter" data-target="180">0</p>
+        <p class="mt-2">Happy Clients</p>
+      </div>
+      <div>
+        <p class="text-5xl font-bold text-blue-600 counter" data-target="50">0</p>
+        <p class="mt-2">Team Members</p>
+      </div>
+      <div>
+        <p class="text-5xl font-bold text-blue-600 counter" data-target="10">0</p>
+        <p class="mt-2">Years Experience</p>
+      </div>
+    </div>
+    <!-- Progress Bars -->
+    <div class="mt-16 space-y-6">
+      <div>
+        <p class="mb-1">Web Development</p>
+        <div class="w-full bg-gray-200 rounded h-4">
+          <div class="bg-blue-600 h-4 rounded w-11/12"></div>
+        </div>
+      </div>
+      <div>
+        <p class="mb-1">App Development</p>
+        <div class="w-full bg-gray-200 rounded h-4">
+          <div class="bg-green-500 h-4 rounded w-4/5"></div>
+        </div>
+      </div>
+      <div>
+        <p class="mb-1">Digital Marketing</p>
+        <div class="w-full bg-gray-200 rounded h-4">
+          <div class="bg-yellow-500 h-4 rounded w-5/6"></div>
+        </div>
+      </div>
+      <div>
+        <p class="mb-1">Branding</p>
+        <div class="w-full bg-gray-200 rounded h-4">
+          <div class="bg-red-500 h-4 rounded w-9/12"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="bg-gray-100 py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-16">Pricing Plans</h2>
+      <div class="grid md:grid-cols-4 gap-10">
+        <!-- Pricing Cards -->
+        <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
+          <h3 class="font-bold text-xl mb-4">Starter</h3>
+          <p class="text-4xl font-bold text-blue-600 mb-6">$199</p>
+          <ul class="text-gray-600 space-y-2 mb-6">
+            <li>✔ 1 Website</li>
+            <li>✔ Basic SEO</li>
+            <li>✔ Email Support</li>
+          </ul>
+          <a href="#" class="block bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Choose Plan</a>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
+          <h3 class="font-bold text-xl mb-4">Professional</h3>
+          <p class="text-4xl font-bold text-blue-600 mb-6">$499</p>
+          <ul class="text-gray-600 space-y-2 mb-6">
+            <li>✔ 3 Websites</li>
+            <li>✔ Advanced SEO</li>
+            <li>✔ 24/7 Support</li>
+          </ul>
+          <a href="#" class="block bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Choose Plan</a>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
+          <h3 class="font-bold text-xl mb-4">Business</h3>
+          <p class="text-4xl font-bold text-blue-600 mb-6">$799</p>
+          <ul class="text-gray-600 space-y-2 mb-6">
+            <li>✔ 5 Websites</li>
+            <li>✔ Premium SEO</li>
+            <li>✔ Priority Support</li>
+          </ul>
+          <a href="#" class="block bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Choose Plan</a>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
+          <h3 class="font-bold text-xl mb-4">Enterprise</h3>
+          <p class="text-4xl font-bold text-blue-600 mb-6">$1299</p>
+          <ul class="text-gray-600 space-y-2 mb-6">
+            <li>✔ Unlimited Projects</li>
+            <li>✔ Custom SEO</li>
+            <li>✔ Dedicated Manager</li>
+          </ul>
+          <a href="#" class="block bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Choose Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS CAROUSEL ================= -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-16">What Clients Say</h2>
+      <div class="carousel">
+        <div class="carousel-track">
+          <div class="carousel-item p-6 bg-white rounded-xl shadow text-center">
+            <p class="text-gray-600 mb-4">“Redes Creation transformed our website into a modern masterpiece. Our traffic doubled!”</p>
+            <h4 class="font-bold">Arjun Patel</h4>
+            <p class="text-sm text-gray-500">CEO, TechBangalore</p>
+          </div>
+          <div class="carousel-item p-6 bg-white rounded-xl shadow text-center">
+            <p class="text-gray-600 mb-4">“Their branding services gave our company a whole new identity. Highly recommend!”</p>
+            <h4 class="font-bold">Sneha Reddy</h4>
+            <p class="text-sm text-gray-500">Founder, StartUp Hub</p>
+          </div>
+          <div class="carousel-item p-6 bg-white rounded-xl shadow text-center">
+            <p class="text-gray-600 mb-4">“Fantastic SEO team! We’re ranking #1 in Bangalore for our keywords.”</p>
+            <h4 class="font-bold">Kiran Kumar</h4>
+            <p class="text-sm text-gray-500">Owner, Cafe Bliss</p>
+          </div>
+        </div>
+        <button class="carousel-btn left">❮</button>
+        <button class="carousel-btn right">❯</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="bg-gray-100 py-20">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-16">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <div class="faq-item bg-white p-6 rounded shadow cursor-pointer">
+          <h4 class="font-bold">What services do you offer?</h4>
+          <p class="faq-answer text-gray-600 mt-2">We provide web design, development, branding, SEO, marketing, and more.</p>
+        </div>
+        <div class="faq-item bg-white p-6 rounded shadow cursor-pointer">
+          <h4 class="font-bold">Do you work with startups?</h4>
+          <p class="faq-answer text-gray-600 mt-2">Yes! We love helping startups build their brand and grow online.</p>
+        </div>
+        <div class="faq-item bg-white p-6 rounded shadow cursor-pointer">
+          <h4 class="font-bold">How much does a website cost?</h4>
+          <p class="faq-answer text-gray-600 mt-2">Our packages start at $199 and scale based on requirements.</p>
+        </div>
+        <div class="faq-item bg-white p-6 rounded shadow cursor-pointer">
+          <h4 class="font-bold">Do you provide support after launch?</h4>
+          <p class="faq-answer text-gray-600 mt-2">Yes, we provide ongoing support and maintenance for all projects.</p>
+        </div>
+        <div class="faq-item bg-white p-6 rounded shadow cursor-pointer">
+          <h4 class="font-bold">Can you help with SEO?</h4>
+          <p class="faq-answer text-gray-600 mt-2">Absolutely, our SEO specialists will help you rank higher.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="py-20 text-center bg-blue-600 text-white">
+    <h2 class="text-4xl font-bold mb-4">Let’s Build Something Amazing!</h2>
+    <p class="mb-6">Partner with Redes Creation for your next big project.</p>
+    <a href="contact.html" class="bg-white text-blue-600 px-6 py-3 rounded font-semibold hover:bg-gray-200 transition">Contact Us</a>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-white font-semibold mb-4">Redes Creation</h3>
+        <p>Bangalore, India</p>
+        <p>Email: info@redescreation.in</p>
+        <p>Phone: +91 96766 59153</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="about.html" class="hover:text-white">About Us</a></li>
+          <li><a href="services.html" class="hover:text-white">Services</a></li>
+          <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+          <li><a href="categories.html" class="hover:text-white">Categories</a></li>
+          <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#"><i class="fab fa-facebook-f hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-twitter hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-instagram hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-linkedin hover:text-white"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-gray-500">© 2025 Redes Creation. All rights reserved.</div>
+  </footer>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+     /* -------------------------
+       Simple A11Y: close dialogs with Escape
+       ------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        // close any open mobile menu instances (alpine will handle but this helps)
+        const openMenus = document.querySelectorAll('[x-data] [@click]');
+        // noop here — Alpine handles Escape on its own in many scenarios
+      }
+    });
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    let counterStarted = false;
+    const startCounters = () => {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const update = () => {
+          let c = +counter.innerText;
+          const inc = target / 200;
+          if(c < target) {
+            counter.innerText = Math.ceil(c + inc);
+            setTimeout(update, 30);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        update();
+      });
+    };
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 800 && !counterStarted) {
+        startCounters();
+        counterStarted = true;
+      }
+    });
+
+    // Testimonials carousel
+    const track = document.querySelector('.carousel-track');
+    const items = document.querySelectorAll('.carousel-item');
+    let index = 0;
+    document.querySelector('.carousel-btn.right').addEventListener('click', () => {
+      index = (index + 1) % items.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+    });
+    document.querySelector('.carousel-btn.left').addEventListener('click', () => {
+      index = (index - 1 + items.length) % items.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+    });
+  </script>
+</body>
+</html>

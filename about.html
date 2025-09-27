@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Us - Redes Creation Bangalore | Learn about our story, mission, values, and team.">
+  <title>About Us | Redes Creation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Tailwind CSS CDN -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          maxWidth: {
+            '6x1': '1200px'
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#E94B3C',
+              dark: '#C43A2C'
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine for small UI toggles -->
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+ 
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #E94B3C;
+      --brand-dark: #C43A2C;
+      --muted: #F5F6F7;
+    }
+
+    /* Custom animations */
+    @keyframes fadeInUp {
+      from {opacity:0; transform: translateY(40px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+    .fade-in-up {animation: fadeInUp 1s ease forwards;}
+    .counter {font-size: 2.5rem; font-weight: 700;}
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #e5e7eb;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+<!-- ====================================================================== -->
+  <!-- SITE WRAPPER -->
+  <!-- ====================================================================== -->
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- ================================================================== -->
+    <!-- HEADER -->
+    <!-- ================================================================== -->
+    <header class="bg-white shadow-sm sticky top-0 z-50" role="banner" aria-label="Site header">
+      <div class="max-w-6x1 mx-auto px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3" aria-label="RedesCreation home">
+            <svg width="120" height="36" viewBox="0 0 200 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="200" height="36" rx="6" fill="var(--brand)"></rect>
+              <text x="20" y="24" fill="white" font-family="Poppins, sans-serif" font-weight="700" font-size="18">RedesCreation</text>
+            </svg>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden lg:flex items-center gap-6 text-sm" aria-label="Primary navigation">
+            <a class="hover:text-brand" href="index.html">Home</a>
+            <a class="hover:text-brand" href="services.html">Featured</a>
+            <a class="hover:text-brand" href="categories.html">Categories</a>
+            <a class="hover:text-brand" href="blog.html">Blog</a>
+            <a class="hover:text-brand" href="about.html">About</a>
+            <a class="hover:text-brand" href="contact.html">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="searchBtn" class="hidden md:inline-flex items-center gap-2 text-gray-600 hover:text-brand" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </button>
+
+          <a href="contact.html" class="hidden md:inline-block px-4 py-2 bg-brand text-white rounded-md text-sm shadow hover:bg-brand-dark" aria-label="Contact us">Get in touch</a>
+
+          <!-- mobile menu toggle -->
+          <div class="lg:hidden" x-data="{open:false}">
+            <button @click="open = true" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <!-- mobile panel -->
+            <div x-show="open" x-cloak x-transition class="fixed inset-0 z-50">
+              <div class="absolute inset-0 bg-black/40" @click="open=false" aria-hidden="true"></div>
+              <aside class="absolute right-0 top-0 h-full w-80 bg-white shadow-lg p-6 overflow-auto" role="dialog" aria-label="Mobile menu">
+                <div class="flex items-center justify-between mb-6">
+                  <div class="font-semibold">RedesCreation</div>
+                  <button class="p-2" @click="open=false" aria-label="Close mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+
+                <nav class="flex flex-col gap-2 text-sm">
+                  <a href="index.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Home</a>
+                  <a href="services.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Featured</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Categories</a>
+                  <a href="blog.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Blog</a>
+                  <a href="about.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">ABout</a>
+                  <a href="categories.html" @click="open=false" class="py-2 px-3 rounded hover:bg-gray-100">Contact</a>
+                </nav>
+
+                <div class="mt-6">
+                  <div class="mb-2 text-sm font-semibold">Follow</div>
+                  <div class="flex items-center gap-3">
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="p-2 rounded-full bg-gray-100" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="relative bg-cover bg-center h-[70vh]" style="background-image:url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative z-10 flex flex-col justify-center items-center h-full text-center text-white px-4">
+      <h1 class="text-4xl md:text-6xl font-bold animate__animated animate__fadeInDown">About Us</h1>
+      <p class="mt-4 text-lg md:text-xl max-w-2xl animate__animated animate__fadeInUp">Discover our journey, mission, and the amazing team behind Redes Creation.</p>
+    </div>
+  </section>
+
+  <!-- ================= OUR STORY ================= -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-4 fade-in-up">
+        <h2 class="text-3xl md:text-4xl font-bold">Our Story</h2>
+        <p>Founded in Bangalore, Redes Creation began with a vision to empower creativity and digital storytelling. Over the years, we have grown into a trusted brand for personal blogs, creative portfolios, and business websites.</p>
+        <p>Our journey is fueled by innovation, passion, and a relentless focus on delivering value. We believe every story deserves a platform, and we build digital experiences that inspire.</p>
+      </div>
+      <div class="fade-in-up">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Our Story" class="rounded-2xl shadow-lg">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MISSION & VALUES ================= -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12">Mission, Vision & Values</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-gray-100 rounded-2xl shadow hover:shadow-xl transition">
+          <i class="fas fa-bullseye text-4xl text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-xl mb-2">Our Mission</h3>
+          <p>To create impactful digital platforms that amplify voices and empower businesses to connect meaningfully with their audience.</p>
+        </div>
+        <div class="p-6 bg-gray-100 rounded-2xl shadow hover:shadow-xl transition">
+          <i class="fas fa-eye text-4xl text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-xl mb-2">Our Vision</h3>
+          <p>To become the most trusted digital partner for creators, bloggers, and brands, enabling growth through innovation and design.</p>
+        </div>
+        <div class="p-6 bg-gray-100 rounded-2xl shadow hover:shadow-xl transition">
+          <i class="fas fa-heart text-4xl text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-xl mb-2">Our Values</h3>
+          <p>Integrity, creativity, and collaboration guide everything we do. We put people first and strive for excellence in every project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12">Meet Our Team</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <!-- Team Member -->
+        <div class="bg-white rounded-2xl shadow hover:shadow-xl transition p-6">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-32 h-32 mx-auto rounded-full shadow-lg" alt="Team">
+          <h3 class="mt-4 font-semibold text-xl">Ravi Kumar</h3>
+          <p class="text-gray-600">Founder & CEO</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow hover:shadow-xl transition p-6">
+          <img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-32 h-32 mx-auto rounded-full shadow-lg" alt="Team">
+          <h3 class="mt-4 font-semibold text-xl">Anjali Sharma</h3>
+          <p class="text-gray-600">Creative Director</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow hover:shadow-xl transition p-6">
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" class="w-32 h-32 mx-auto rounded-full shadow-lg" alt="Team">
+          <h3 class="mt-4 font-semibold text-xl">Arun Mehta</h3>
+          <p class="text-gray-600">Lead Developer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="py-16 bg-white relative">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Our Journey</h2>
+      <div class="relative">
+        <div class="timeline-line"></div>
+        <!-- Timeline Items -->
+        <div class="relative mb-12 md:flex items-center">
+          <div class="md:w-1/2 md:pr-12 text-right md:text-left">
+            <h3 class="font-semibold text-xl">2015 - The Beginning</h3>
+            <p class="text-gray-600">Redes Creation started as a small blogging platform with a mission to inspire storytellers.</p>
+          </div>
+          <div class="md:w-1/2 flex justify-center md:justify-start">
+            <div class="w-6 h-6 bg-blue-600 rounded-full"></div>
+          </div>
+        </div>
+        <div class="relative mb-12 md:flex items-center md:flex-row-reverse">
+          <div class="md:w-1/2 md:pl-12 text-left">
+            <h3 class="font-semibold text-xl">2018 - Growth</h3>
+            <p class="text-gray-600">We expanded into digital solutions, serving clients across India with design and development services.</p>
+          </div>
+          <div class="md:w-1/2 flex justify-center md:justify-end">
+            <div class="w-6 h-6 bg-blue-600 rounded-full"></div>
+          </div>
+        </div>
+        <div class="relative mb-12 md:flex items-center">
+          <div class="md:w-1/2 md:pr-12 text-right md:text-left">
+            <h3 class="font-semibold text-xl">2021 - Recognition</h3>
+            <p class="text-gray-600">Recognized as one of the fastest growing digital creative agencies in Bangalore.</p>
+          </div>
+          <div class="md:w-1/2 flex justify-center md:justify-start">
+            <div class="w-6 h-6 bg-blue-600 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COUNTERS ================= -->
+  <section class="py-16 bg-gray-50 text-center">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <span class="counter text-blue-600" data-target="150">0</span>
+        <p class="mt-2 text-gray-600">Projects Completed</p>
+      </div>
+      <div>
+        <span class="counter text-blue-600" data-target="100">0</span>
+        <p class="mt-2 text-gray-600">Happy Clients</p>
+      </div>
+      <div>
+        <span class="counter text-blue-600" data-target="10">0</span>
+        <p class="mt-2 text-gray-600">Years in Business</p>
+      </div>
+      <div>
+        <span class="counter text-blue-600" data-target="25">0</span>
+        <p class="mt-2 text-gray-600">Awards Won</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12">What Our Clients Say</h2>
+      <div id="testimonial-slider" class="relative overflow-hidden">
+        <div class="flex transition-transform duration-700" id="testimonial-track">
+          <div class="min-w-full px-6">
+            <p class="italic text-lg max-w-3xl mx-auto">“Redes Creation transformed our online presence. Their designs are stunning and their team is a joy to work with.”</p>
+            <h3 class="mt-4 font-semibold">Priya Singh</h3>
+          </div>
+          <div class="min-w-full px-6">
+            <p class="italic text-lg max-w-3xl mx-auto">“Professional, creative, and reliable. Highly recommend for anyone looking to build a strong digital identity.”</p>
+            <h3 class="mt-4 font-semibold">Rahul Verma</h3>
+          </div>
+          <div class="min-w-full px-6">
+            <p class="italic text-lg max-w-3xl mx-auto">“Their attention to detail and innovative approach set them apart. We loved working with them.”</p>
+            <h3 class="mt-4 font-semibold">Sneha Patel</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <div class="bg-white p-4 rounded shadow cursor-pointer faq-item">
+          <h3 class="font-semibold">What services do you offer?</h3>
+          <p class="hidden mt-2 text-gray-600">We offer web design, development, branding, and content creation tailored to bloggers and businesses.</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow cursor-pointer faq-item">
+          <h3 class="font-semibold">Where are you based?</h3>
+          <p class="hidden mt-2 text-gray-600">We are proudly based in Bangalore, India, serving clients worldwide.</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow cursor-pointer faq-item">
+          <h3 class="font-semibold">How can I get in touch?</h3>
+          <p class="hidden mt-2 text-gray-600">You can reach us via our contact page, by email at info@redescreation.in, or by phone at +91 96766 59153.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="py-16 bg-blue-600 text-center text-white">
+    <h2 class="text-3xl md:text-4xl font-bold">Ready to Start Your Project?</h2>
+    <p class="mt-4">Let’s bring your vision to life with creativity and innovation.</p>
+    <a href="contact.html" class="inline-block mt-6 bg-white text-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Get in Touch</a>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-white font-semibold mb-4">Redes Creation</h3>
+        <p>Bangalore, India</p>
+        <p>Email: info@redescreation.in</p>
+        <p>Phone: +91 96766 59153</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="about.html" class="hover:text-white">About Us</a></li>
+          <li><a href="services.html" class="hover:text-white">Services</a></li>
+          <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+          <li><a href="categories.html" class="hover:text-white">Categories</a></li>
+          <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#"><i class="fab fa-facebook-f hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-twitter hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-instagram hover:text-white"></i></a>
+          <a href="#"><i class="fab fa-linkedin hover:text-white"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-gray-500">© 2025 Redes Creation. All rights reserved.</div>
+  </footer>
+
+
+  <!-- ================= JS ================= -->
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    /* -------------------------
+       Simple A11Y: close dialogs with Escape
+       ------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        // close any open mobile menu instances (alpine will handle but this helps)
+        const openMenus = document.querySelectorAll('[x-data] [@click]');
+        // noop here — Alpine handles Escape on its own in many scenarios
+      }
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.querySelector('p').classList.toggle('hidden');
+      });
+    });
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    counters.forEach(counter => {
+      const animate = () => {
+        const value = +counter.getAttribute('data-target');
+        const data = +counter.innerText;
+        const increment = value / speed;
+        if (data < value) {
+          counter.innerText = Math.ceil(data + increment);
+          setTimeout(animate, 20);
+        } else {
+          counter.innerText = value;
+        }
+      };
+      animate();
+    });
+
+    // Testimonials slider
+    const track = document.getElementById('testimonial-track');
+    let index = 0;
+    setInterval(() => {
+      index = (index + 1) % 3;
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }, 4000);
+  </script>
+</body>
+</html>
